@@ -65,14 +65,16 @@ export function arrange(files, paper) {
   const centerY = rim.reduce((s, p) => s + p[1], 0) / rim.length - 125;
   const left = rim[0][0], right = rim[rim.length - 1][0];
 
+  const seen = {};
   return mix(files)
     .map((file, i) => {
+      const id = `${file}-${(seen[file] = (seen[file] || 0) + 1)}`;
       const f = FLOWERS[file];
       const r = radius * Math.sqrt((i + .5) / n), a = i * 2.39996 + Math.PI;
       const d = size * (f.size || 1);
       const x = clamp(432 + Math.cos(a) * r, left + d * .25, right - d * .25);
       const y = clamp(centerY + Math.sin(a) * r * .65, d * .5, rimAt(rim, x) - d * .3);
-      return { file, x, y, d };
+      return { id, file, x, y, d };
     })
     .sort((a, b) => a.y - b.y) // yukarıdakiler arkada
     .map((p, z) => {
@@ -81,7 +83,7 @@ export function arrange(files, paper) {
       const s = (p.d * depth) / f.w;
       const angle = (Math.atan2(p.x - neck[0], neck[1] - p.y) * 180) / Math.PI; // sap boğaza baksın
       return {
-        file: p.file, z,
+        id: p.id, file: p.file, z,
         style: {
           left: pctX(p.x - s * hx), top: pctY(p.y - s * hy), width: `${s * 100}%`,
           transformOrigin: `${pctX(hx)} ${pctY(hy)}`, transform: `rotate(${angle}deg)`, zIndex: z,
@@ -104,7 +106,7 @@ export default function BouquetPreview({ paper, ribbon, flowers }) {
       <img className="bouquet-paper" src={`/bouquet/${paper}`} alt="" />
       <div className="bouquet-flowers" style={{ clipPath: flowerClip }}>
         {arrange(flowers, paper).map(p => (
-          <img key={`${p.file}-${p.z}`} className="bouquet-flower" src={`/bouquet/${p.file}`} style={p.style} alt="" />
+          <img key={p.id} className="bouquet-flower" src={`/bouquet/${p.file}`} style={p.style} alt="" />
         ))}
       </div>
       <img className="bouquet-front" src={`/bouquet/${paper}`} style={{ clipPath: frontClip }} alt="" />
