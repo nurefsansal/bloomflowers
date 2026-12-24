@@ -72,6 +72,8 @@
 
 /* Adımlar */
 .x-how{background:#ece5d8}
+.x-how h2::before{content:'KİŞİYE ÖZEL TASARIM ATÖLYESİ';display:block;color:var(--gold);font:600 11px 'DM Sans',sans-serif;letter-spacing:.2em;margin-bottom:18px}
+.x-how h2::after{content:'Hayalindeki buketi dört adımda, dilediğin çiçeklerle kendin tasarla.';display:block;color:#42574d;font:400 15px 'DM Sans',sans-serif;letter-spacing:0;margin-top:14px}
 .x-how ol{list-style:none;padding:0;margin:52px 0 46px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
 .x-how li{counter-increment:s;border-top:2px solid rgba(42,94,76,.22);padding-top:20px}
 .x-how li>div{height:170px;margin-bottom:18px}
@@ -79,6 +81,8 @@
 .x-how li:hover img{transform:translateY(-8px) rotate(-4deg)}
 .x-how h3{font-size:22px;margin-bottom:8px}.x-how h3::before{content:counter(s) ". ";color:var(--gold)}
 .x-how li p{font-size:15px}
+.x-how li:last-child p{font-size:0}.x-how li:last-child p::after{content:"WhatsApp’tan gönderin; birlikte son halini verelim.";font-size:15px}
+.x-how ol{gap:24px}.x-how li{background:rgba(247,243,234,.72);border:1px solid rgba(184,155,94,.48);border-top:2px solid var(--gold);padding:20px 18px 24px;box-shadow:0 10px 24px rgba(14,59,46,.07);border-radius:0 0 10px 10px}.x-how li>div{height:170px}.x-how li h3{font-family:'Playfair Display',serif;font-size:21px}.x-how li h3::before{font-style:italic;font-weight:400;font-size:30px}
 
 /* Abonelik şeridi */
 .x-club{background:#B89B5E;color:#1D3131;z-index:2}
