@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 // Tüm ölçüler görsellerin kendi ölçüsündedir: hepsi 864 x 1152 piksel.
 const W = 864, H = 1152;
@@ -61,7 +61,7 @@ function arrangeGreens(files, paper) {
     const length = clamp(rimY + 45, 390, 500) - (i % 3) * 22;
     const s = length / (g.base[1] - g.top);
     return {
-      id, file,
+      id, file, draw: { x: 432 - s * g.base[0], y: baseY - s * g.base[1], s, ox: g.base[0], oy: g.base[1], angle },
       style: {
         left: pctX(432 - s * g.base[0]), top: pctY(baseY - s * g.base[1]), width: `${s * 100}%`,
         transformOrigin: `${pctX(g.base[0])} ${pctY(g.base[1])}`, transform: `rotate(${angle}deg)`, zIndex: 0,
@@ -128,7 +128,7 @@ export function arrange(files, paper) {
       const s = (p.d * depth) / f.w;
       const angle = (Math.atan2(p.x - neck[0], neck[1] - p.y) * 180) / Math.PI; // sap boğaza baksın
       return {
-        id: p.id, file: p.file, z,
+        id: p.id, file: p.file, z, draw: { x: p.x - s * hx, y: p.y - s * hy, s, ox: hx, oy: hy, angle },
         style: {
           left: pctX(p.x - s * hx), top: pctY(p.y - s * hy), width: `${s * 100}%`,
           transformOrigin: `${pctX(hx)} ${pctY(hy)}`, transform: `rotate(${angle}deg)`, zIndex: z + 1,
@@ -137,38 +137,47 @@ export function arrange(files, paper) {
     });
 }
 
+export function layout(paper, ribbon, flowers) {
+  const { rim, tie: [ty, x0, x1] } = PAPERS[paper];
+  const cx = (x0 + x1) / 2, { ky, colors } = RIBBONS[ribbon];
+  const k = clamp((x1 - x0) * 1.2, 205, 265) / 640;
+  const band = `M${x0 - 1} ${ty - 17}Q${cx} ${ty - 3} ${x1 + 1} ${ty - 17}L${x1 - 1} ${ty + 7}Q${cx} ${ty + 23} ${x0 + 1} ${ty + 7}Z`;
+  return {
+    W, H, rim, band, x0, x1, colors, ribbon: { x: cx - k * 432, y: ty + 2 - k * ky, s: k },
+    items: [...arrangeGreens(flowers.filter(f => GREENS[f]), paper), ...arrange(flowers.filter(f => !GREENS[f]), paper)],
+  };
+}
+
 export default function BouquetPreview({ paper, ribbon, flowers }) {
-  const { rim, neck } = PAPERS[paper];
+  const gid = 'band' + useId().replace(/\W/g, '');
+  const { rim } = PAPERS[paper];
   const first = rim[0], last = rim[rim.length - 1];
   const edge = (pts, dy = 0) => pts.map(([x, y]) => `${pctX(x)} ${pctY(y + dy)}`).join(',');
   // Ön katman: kenarın altı. Çiçek katmanı: kenarın üstü (saplar dışarı taşamaz).
   const frontClip = `polygon(0 ${pctY(first[1])},${edge(rim)},100% ${pctY(last[1])},100% 100%,0 100%)`;
   const flowerClip = `polygon(0 0,100% 0,100% ${pctY(last[1])},${edge([...rim].reverse(), 14)},0 ${pctY(first[1])})`;
   // Şerit, kağıdın o yükseklikteki iki kenarı arasında döner; fiyonk tam ortasına oturur.
-  const [ty, x0, x1] = PAPERS[paper].tie;
-  const cx = (x0 + x1) / 2, { ky, colors } = RIBBONS[ribbon];
-  const k = clamp((x1 - x0) * 1.2, 205, 265) / 640;
-  const band = `M${x0 - 1} ${ty - 17}Q${cx} ${ty - 3} ${x1 + 1} ${ty - 17}L${x1 - 1} ${ty + 7}Q${cx} ${ty + 23} ${x0 + 1} ${ty + 7}Z`;
+  const { band, colors, items, ribbon: bow } = layout(paper, ribbon, flowers);
 
   return (
     <div className="bouquet">
       <img className="bouquet-paper" src={`/bouquet/${paper}`} alt="" />
       <div className="bouquet-flowers" style={{ clipPath: flowerClip }}>
-        {[...arrangeGreens(flowers.filter(f => GREENS[f]), paper), ...arrange(flowers.filter(f => !GREENS[f]), paper)].map(p => (
+        {items.map(p => (
           <img key={p.id} className="bouquet-flower" src={`/bouquet/${p.file}`} style={p.style} alt="" />
         ))}
       </div>
       <img className="bouquet-front" src={`/bouquet/${paper}`} style={{ clipPath: frontClip }} alt="" />
       <svg className="bouquet-band" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-        <linearGradient id={'band-' + ribbon.slice(8, -4)}>
+        <linearGradient id={gid}>
           <stop offset="0" stopColor={colors[0]} /><stop offset=".45" stopColor={colors[1]} /><stop offset="1" stopColor={colors[0]} />
         </linearGradient>
-        <path d={band} fill={`url(#band-${ribbon.slice(8, -4)})`} />
+        <path d={band} fill={`url(#${gid})`} />
       </svg>
       <img
         className="bouquet-ribbon"
         src={`/bouquet/${ribbon}`}
-        style={{ width: `${k * 100}%`, left: pctX(cx - k * 432), top: pctY(ty + 2 - k * ky) }}
+        style={{ width: `${bow.s * 100}%`, left: pctX(bow.x), top: pctY(bow.y) }}
         alt=""
       />
     </div>

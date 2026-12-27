@@ -1,6 +1,6 @@
 // Hakkımızda: aşağı kaydırdıkça dükkâna yaklaşılır, kapıdan içeri girilir ve yazı belirir.
 import React, {useEffect, useRef} from 'react';
-import {MessageCircle} from 'lucide-react';
+import {MessageCircle, Truck} from 'lucide-react';
 
 const W = 2576, H = 1449;                 // fotoğrafın boyutu
 const DOOR = {x: 1290, y: 1000, w: 460};  // açık kapının merkezi ve genişliği (fotoğraf pikseli)
@@ -65,6 +65,7 @@ export default function StoreEntry({wa}) {
       <div className="x-enter-story">
         <h2>Burada her çiçek<br/>bir şey söyler.</h2>
         <p className="x-enter-lead">Siz ne hissettiğinizi anlatın, biz onu bukete çevirelim.</p>
+        <p className="x-deliver"><Truck size={19}/> Ankara’nın her yerine teslimat</p>
         <div className="x-enter-more">
           <p>Bloom Flowers için çiçek yalnızca bir aranjman değil, hislerin en güzel ifadesidir. Her buketi mevsimin ritmine, sizin hikâyenize ve o anın duygusuna göre hazırlarız.</p>
           <a className="x-btn ivory" href={wa}><MessageCircle size={17}/> Hikâyenizi anlatın</a>

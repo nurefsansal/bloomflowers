@@ -380,3 +380,7 @@
 .x-sub-card .x-other{margin-top:12px}
 
 @media(max-width:640px){.x-tabs{flex-wrap:wrap;justify-content:center;width:auto;border-radius:24px}}
+
+.x-deliver{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:#D8BD80}
+.x-hero-copy .x-deliver{margin:-18px 0 28px}
+.x-enter-story .x-deliver{justify-content:center;margin:14px 0 0}

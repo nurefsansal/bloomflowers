@@ -14,5 +14,11 @@ export const TYPES = [
 // [ad, dosya, fiyat]
 export const FLOWER_LIST = TYPES.flatMap(t => t.colors.map(([c, file]) => [c ? `${c} ${t.name}` : t.name, file, t.price]));
 
+// Yeşillikler (Cipso, Ruskus, Okaliptus) toplamda en fazla bu kadar eklenebilir.
+export const MAX_GREENS = 5;
+const GREEN_FILES = ['gipsofil.png', 'ruskus.png', 'okaliptus.png'];
+export const isGreen = i => GREEN_FILES.includes(FLOWER_LIST[i][1]);
+export const greenCount = counts => Object.entries(counts).reduce((s, [i, q]) => s + (isGreen(i) ? q : 0), 0);
+
 export const tl = n => '₺' + n.toLocaleString('tr-TR');
 export const total = counts => Object.entries(counts).reduce((s, [i, q]) => s + q * FLOWER_LIST[i][2], 0);

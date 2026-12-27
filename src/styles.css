@@ -133,3 +133,31 @@ header:has(+ main){color:var(--green)}
 .flower-card>.add,.flower-card>.stepper{margin-top:auto}
 .order-total{display:flex;justify-content:space-between;align-items:baseline;margin:0;color:var(--green);font-size:15px}
 .order-total strong{font:700 28px var(--display),serif}
+
+/* Yeşillik sınırı ve belirgin Temizle */
+.green-count{font-size:13px;font-weight:700;color:#42574d;margin:-6px 0 14px}
+.green-count.full{color:#9b2c1f}
+.builder .selected-head,.sheet .selected-head{align-items:center}
+.selected-head button.clear{gap:7px;min-height:40px;padding:0 16px;border:1.5px solid #9b2c1f;border-radius:99px;background:#fff;color:#9b2c1f;font:700 14px 'Figtree';letter-spacing:0}
+.selected-head button.clear:hover{background:#9b2c1f;color:#fff}
+
+/* Telefonda küçük canlı önizleme */
+.mobile-bar .mini{position:relative;flex:none;width:72px;height:92px;padding:0;border:1.5px solid #D8BD80;border-radius:14px;background:#2c4747;overflow:hidden;cursor:pointer}
+.mini .bouquet{width:100%}
+.mini .bouquet-flower{filter:none;animation:none}
+.mini span{position:absolute;left:0;right:0;bottom:0;z-index:9;background:rgba(19,36,36,.85);color:#F7F3EA;font:700 11px/18px 'Figtree'}
+
+/* Açılır pencereler */
+.sheet{position:fixed;width:min(460px,94vw);max-height:92dvh;box-sizing:border-box;border:0;border-radius:22px;padding:20px 18px;background:#F7F3EA;color:#1D3131;overflow-y:auto}
+.sheet[open]{display:flex;flex-direction:column;gap:12px}
+.sheet>*{flex:none}
+.sheet::backdrop{background:rgba(10,22,22,.65)}
+.sheet h2{margin:0;font-size:24px}
+.sheet-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#e9e1d0;color:#1D3131;display:grid;place-items:center;cursor:pointer}
+.sheet .preview{border-radius:18px;padding:8px;background:#2c4747}
+.sheet .preview .bouquet{max-width:min(300px,34dvh)}
+.order-image{align-self:center;max-width:100%;max-height:44dvh;border-radius:14px}
+.order-wait{margin:30px 0;text-align:center}
+.order-second{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1.5px solid #1D3131;border-radius:99px;background:#1D3131;color:#F7F3EA;font:700 16px 'Figtree';cursor:pointer}
+.order-sheet .order-button{flex:none}
+.order-tip{margin:0;text-align:center;font-size:13.5px;color:#42574d}

@@ -1,7 +1,7 @@
 // Ana sayfa, koleksiyon, hakkımızda, abonelik, menü ve footer.
 // Buket tasarlama sayfası bu dosyada değildir (main.jsx).
 import React, {useEffect, useState} from 'react';
-import {ArrowUpRight, MessageCircle, Menu, X, ChevronLeft, ChevronRight} from 'lucide-react';
+import {ArrowUpRight, MessageCircle, Menu, X, ChevronLeft, ChevronRight, Truck} from 'lucide-react';
 import HeroBloom from './HeroBloom.jsx';
 import StoreEntry from './StoreEntry.jsx';
 import MakeBouquet from './MakeBouquet.jsx';
@@ -129,6 +129,7 @@ export function Home({wa}) {
       <div className="x-hero-copy">
         <h1><span>Gönül almanın</span><strong>en garanti yolu.</strong></h1>
         <p>Bizden söylemesi; çiçek girmeyen eve avukat girer. Eryaman’da senin için hazırlıyoruz.</p>
+        <p className="x-deliver"><Truck size={19}/> Ankara’nın her yerine teslimat</p>
         <div className="x-actions"><a className="x-btn gold" href="#/tasarla">Buketini tasarla</a><a className="x-btn line" href="#/koleksiyon">Koleksiyonu incele</a></div>
       </div>
       <HeroBloom src="/img/hero-buket.webp" alt="Yeşil kağıda sarılı, altın kurdeleli karışık buket"/>
